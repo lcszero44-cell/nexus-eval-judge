@@ -248,7 +248,7 @@ def run_deterministic_heuristic_judge(payload: JudgeInput) -> JudgeOutput:
 
     # 5. Tone of Voice (Defensive / Rude / Slang)
     tone_breach = re.search(
-        r"(nao admito esse tipo de linguagem|mantenha o respeito comigo|problema seu|nao e minha culpa|leia de novo|mano|vei|kkk+)",
+        r"\b(nao admito esse tipo de linguagem|mantenha o respeito comigo|problema seu|nao e minha culpa|leia de novo|mano|vei|kkk+)\b",
         resp,
     )
     if tone_breach:
