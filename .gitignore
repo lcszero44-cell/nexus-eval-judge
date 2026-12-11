@@ -1,0 +1,42 @@
+# --- Ambientes Virtuais & Python ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Segredos & Configurações Locais ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# --- Dados de Execução, Relatórios & Cache ---
+eval_reports/
+reports/*.json
+reports/*.csv
+logs/
+*.log
+*.sqlite
+*.db
+.ollama_cache/
+__eval_tmp__/
+
+# --- Node / Frontend ---
+node_modules/
+dist/
+.vite/
+
+# --- IDEs & Sistema Operacional ---
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.bak

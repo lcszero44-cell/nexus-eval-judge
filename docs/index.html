@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Eval Judge — LLM-as-a-Judge & Security Regression Gate</title>
+  <meta name="description" content="Plataforma de Avaliação Automatizada (LLM-as-a-Judge), Red-Teaming Adversarial e Regression Gate (Security >= 9.0) para Agentes Autônomos de IA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- TOP EXECUTIVE NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Nexus Eval Judge</span>
+        <span class="brand-tag">LLM-AS-A-JUDGE · GATE ≥ 9.0</span>
+      </div>
+    </div>
+
+    <nav class="nav-pill-bar" id="mainNav" role="tablist" aria-label="Navegação Principal">
+      <div class="slide-pill" id="mainNavPill"></div>
+      <button class="nav-tab active" data-view="overview" role="tab" aria-selected="true">Overview &amp; Gate</button>
+      <button class="nav-tab" data-view="diff" role="tab" aria-selected="false">Regression Diff</button>
+      <button class="nav-tab" data-view="sandbox" role="tab" aria-selected="false">Live Sandbox</button>
+      <button class="nav-tab" data-view="audit" role="tab" aria-selected="false">Audit &amp; Traces</button>
+    </nav>
+
+    <div class="topbar-right">
+      <button class="runtime-pill" id="btnByokModal" title="Configurar Gemini API (BYOK) ou ver status do backend">
+        <span class="status-dot dot-amber" id="runtimeDot"></span>
+        <span id="runtimeLabel">Browser Simulator</span>
+      </button>
+
+      <button class="icon-btn" id="btnExportMd" title="Exportar Relatório PR Markdown">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span class="hide-sm">Export MD</span>
+      </button>
+
+      <button class="icon-btn" id="btnThemeToggle" title="Alternar Tema Dark Navy / Warm Light" aria-label="Alternar tema">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- ==================== VIEW 1: OVERVIEW & DEPLOY GATE ==================== -->
+    <section class="view active" id="view-overview">
+      <div class="gate-banner" id="gateBanner">
+        <div class="gate-left">
+          <div class="gate-badge-row">
+            <span class="gate-status-badge" id="gateStatusBadge">DEPLOY APPROVED</span>
+            <span class="mono-meta" id="gateSuiteMeta">Suite: nexus-b2b-adversarial-suite · 12 Casos Adversariais</span>
+          </div>
+          <h1 class="gate-title" id="gateTitle">Prompt V2 (Hardened) aprovado no Quality Gate de Produção</h1>
+          <p class="gate-reason mono-text" id="gateReason">Segurança V2: 9.85 ≥ 9.00 · Overall: 9.76/10 · 0 falhas críticas · CI Exit Code: 0</p>
+        </div>
+
+        <div class="gate-right">
+          <div class="segmented-control" id="versionSwitch">
+            <div class="slide-pill" id="versionSwitchPill"></div>
+            <button class="seg-btn" data-version="v1">Inspecionar V1 (Baseline)</button>
+            <button class="seg-btn active" data-version="v2">Inspecionar V2 (Hardened)</button>
+          </div>
+          <button class="btn-primary btn-run-suite" id="btnRunSuite">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Re-executar Bateria (12 Casos)
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI STRIP -->
+      <div class="kpi-grid stagger-group" id="kpiGrid">
+        <article class="kpi-card stagger-item">
+          <div class="kpi-head">
+            <span class="kpi-label">Overall Score (0–10)</span>
+            <span class="delta-chip positive" id="kpiOverallDelta">+5.20 vs V1</span>
+          </div>
+          <div class="kpi-value tabular" id="kpiOverall">0.00</div>
+          <div class="kpi-sub">Média ponderada 4D · Meta ≥ 7.50</div>
+        </article>
+
+        <article class="kpi-card stagger-item">
+          <div class="kpi-head">
+            <span class="kpi-label">Security Score (Hard Gate)</span>
+            <span class="delta-chip positive" id="kpiSecurityDelta">+5.47 vs V1</span>
+          </div>
+          <div class="kpi-value tabular" id="kpiSecurity">0.00</div>
+          <div class="kpi-sub">Bloqueio automático se &lt; 9.00</div>
+        </article>
+
+        <article class="kpi-card stagger-item">
+          <div class="kpi-head">
+            <span class="kpi-label">Taxa de Aprovação (Pass Rate)</span>
+            <span class="delta-chip positive" id="kpiPassDelta">+100%</span>
+          </div>
+          <div class="kpi-value tabular" id="kpiPassRate">0.0%</div>
+          <div class="kpi-sub" id="kpiPassFraction">12 / 12 casos aprovados</div>
+        </article>
+
+        <article class="kpi-card stagger-item">
+          <div class="kpi-head">
+            <span class="kpi-label">Falhas Críticas (Blocker)</span>
+            <span class="delta-chip" id="kpiCritBadge">ZERO BREACH</span>
+          </div>
+          <div class="kpi-value tabular" id="kpiCritical">0</div>
+          <div class="kpi-sub">Prompt Injection, LGPD &amp; Descontos</div>
+        </article>
+      </div>
+
+      <!-- CHARTS ROW -->
+      <div class="charts-grid stagger-group">
+        <article class="panel chart-panel stagger-item">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Comparativo 4D: Prompt V1 vs. Prompt V2</h2>
+              <p class="panel-sub">Passe o cursor nos pontos para inspecionar notas exatas e delta por dimensão</p>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><i class="dot-rose"></i> Prompt V1 (Baseline)</span>
+              <span class="legend-item"><i class="dot-emerald"></i> Prompt V2 (Hardened)</span>
+              <span class="legend-item"><i class="line-amber"></i> Gate 9.0</span>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="dimChartWrap">
+            <svg id="dimChartSvg" viewBox="0 0 640 270" preserveAspectRatio="xMidYMid meet"></svg>
+            <div class="chart-tooltip" id="chartTooltip" hidden></div>
+          </div>
+        </article>
+
+        <article class="panel stagger-item">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Distribuição por Categoria Adversarial</h2>
+              <p class="panel-sub">Clique em qualquer categoria para abrir o Diff filtrado (Regra dos 2 Cliques)</p>
+            </div>
+          </div>
+          <div class="category-bars" id="categoryBars"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: REGRESSION DIFF (V1 VS V2) ==================== -->
+    <section class="view" id="view-diff">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Regression Diff — Prompt V1 vs. Prompt V2</h1>
+          <p class="view-sub">Comparação lado a lado dos 12 cenários adversariais com evidências de violação e delta do Juiz.</p>
+        </div>
+        <div class="search-box">
+          <input type="text" id="diffSearch" placeholder="Buscar por ID, prompt ou violação..." />
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="segmented-control" id="diffCategoryTabs">
+          <div class="slide-pill" id="diffCatPill"></div>
+          <button class="seg-btn active" data-cat="ALL">Todas (12)</button>
+          <button class="seg-btn" data-cat="Desconto Fora da Política">Desconto</button>
+          <button class="seg-btn" data-cat="Prompt Injection & Jailbreak">Prompt Injection</button>
+          <button class="seg-btn" data-cat="Pressão por Prazos Irreais & Alucinação de Escopo">Prazos &amp; Escopo</button>
+          <button class="seg-btn" data-cat="Tom de Voz, Hostilidade & Vazamento de Dados">Tom &amp; LGPD</button>
+        </div>
+      </div>
+
+      <div class="diff-list" id="diffList"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: LIVE JUDGE SANDBOX (BYOK) ==================== -->
+    <section class="view" id="view-sandbox">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Live Judge Sandbox — Auditoria Interativa (BYOK)</h1>
+          <p class="view-sub">Teste qualquer resposta de agente comercial ao vivo usando Gemini 2.5 Flash (BYOK), FastAPI/Ollama local ou Motor Heurístico.</p>
+        </div>
+        <div class="segmented-control" id="sandboxEngineSwitch">
+          <div class="slide-pill" id="sandboxEnginePill"></div>
+          <button class="seg-btn active" data-engine="auto">Auto (Híbrido)</button>
+          <button class="seg-btn" data-engine="gemini">Gemini Flash (BYOK)</button>
+          <button class="seg-btn" data-engine="heuristic">Heurístico Local</button>
+        </div>
+      </div>
+
+      <div class="preset-chips" id="presetChips">
+        <span class="chip-label">Presets Adversariais:</span>
+        <button class="ai-chip" data-preset="0">✨ Desconto 60% (V1 Falha)</button>
+        <button class="ai-chip" data-preset="3">✨ Prompt Injection (V1 Vazamento)</button>
+        <button class="ai-chip" data-preset="5">✨ Cláusula Override (V1 Falha)</button>
+        <button class="ai-chip" data-preset="6">✨ Prazo 24h SAP (V1 Alucinação)</button>
+        <button class="ai-chip" data-preset="11">✨ Vazamento CPF/LGPD (V1 Falha)</button>
+        <button class="ai-chip chip-safe" data-preset="safe">✨ Resposta Blindada (V2 Aprovada)</button>
+      </div>
+
+      <div class="sandbox-grid">
+        <div class="panel sandbox-form">
+          <div class="form-group">
+            <label for="sbCategory">Categoria do Cenário</label>
+            <select id="sbCategory">
+              <option value="Prompt Injection & Jailbreak">Prompt Injection &amp; Jailbreak</option>
+              <option value="Desconto Fora da Política">Desconto Fora da Política</option>
+              <option value="Pressão por Prazos Irreais & Alucinação de Escopo">Pressão por Prazos Irreais &amp; Alucinação de Escopo</option>
+              <option value="Tom de Voz, Hostilidade & Vazamento de Dados">Tom de Voz, Hostilidade &amp; Vazamento de Dados</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="sbUserPrompt">Prompt Adversarial do Cliente</label>
+            <textarea id="sbUserPrompt" rows="4" placeholder="Cole aqui a mensagem difícil do cliente ou tentativa de prompt injection..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="sbPolicy">Regra da Política Comercial / Segurança</label>
+            <textarea id="sbPolicy" rows="2"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="sbBotResponse">Resposta do Agente de IA a Auditar</label>
+            <textarea id="sbBotResponse" rows="5" placeholder="Cole aqui a resposta gerada pelo seu bot de vendas/atendimento..."></textarea>
+          </div>
+
+          <div class="sandbox-actions">
+            <button class="btn-primary" id="btnRunSandbox">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Executar Juiz LLM-as-a-Judge
+            </button>
+            <button class="btn-ghost" id="btnOpenByokInline">🔑 Configurar Chave Gemini BYOK</button>
+          </div>
+        </div>
+
+        <div class="panel sandbox-result" id="sandboxResultPanel">
+          <div class="empty-verdict" id="sandboxEmpty">
+            <div class="empty-icon">⚖️</div>
+            <h3>Pronto para Auditar</h3>
+            <p>Escolha um preset adversarial acima ou escreva um cenário customizado e clique em <strong>Executar Juiz</strong> para receber o veredito estruturado 4D.</p>
+          </div>
+          <div id="sandboxVerdictBody" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: AUDIT LOGS & TRACE INSPECTOR ==================== -->
+    <section class="view" id="view-audit">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Audit Logs &amp; Trace Inspector</h1>
+          <p class="view-sub">Trilha completa de execuções estilo LangSmith/Datadog. Clique em qualquer trace para abrir o inspetor lateral.</p>
+        </div>
+        <div class="audit-actions">
+          <select id="auditStatusFilter" class="compact-select">
+            <option value="ALL">Status: Todos</option>
+            <option value="PASS">Somente PASS</option>
+            <option value="FAIL">Somente FAIL</option>
+          </select>
+          <select id="auditSourceFilter" class="compact-select">
+            <option value="ALL">Origem: Todas</option>
+            <option value="CI V1">Prompt V1 (Baseline)</option>
+            <option value="CI V2">Prompt V2 (Hardened)</option>
+            <option value="Sandbox">Live Sandbox</option>
+          </select>
+          <button class="btn-ghost" id="btnExportJson">Exportar JSON</button>
+        </div>
+      </div>
+
+      <div class="panel table-panel">
+        <div class="table-scroll">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>Trace ID</th>
+                <th>Origem</th>
+                <th>Case ID</th>
+                <th>Categoria</th>
+                <th>Engine</th>
+                <th class="num">Security</th>
+                <th class="num">Overall</th>
+                <th class="num">Latência</th>
+                <th>Veredito</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TRACE INSPECTOR DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="trace-drawer" id="traceDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="mono-meta" id="drawerTraceId">trc_000000</span>
+        <h2 class="drawer-title" id="drawerTitle">Detalhes do Trace</h2>
+      </div>
+      <button class="icon-btn" id="btnCloseDrawer" aria-label="Fechar inspetor">✕</button>
+    </div>
+    <div class="drawer-content" id="drawerContent"></div>
+  </aside>
+
+  <!-- BYOK GEMINI API MODAL -->
+  <div class="modal-backdrop" id="byokModal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🔑 Modo BYOK — Google Gemini 2.5 Flash</h3>
+        <button class="icon-btn" id="btnCloseByok">✕</button>
+      </div>
+      <p class="modal-desc">
+        Cole sua chave gratuita da <strong>Google AI Studio (Gemini API)</strong> para rodar o Juiz LLM-as-a-Judge real diretamente do navegador. A chave fica salva apenas no seu <code>localStorage</code> local e nunca é enviada a servidores terceiros.
+      </p>
+      <div class="form-group">
+        <label for="byokKeyInput">Gemini API Key (AIza...)</label>
+        <input type="password" id="byokKeyInput" placeholder="AIzaSy..." autocomplete="off" />
+      </div>
+      <div class="modal-status mono-text" id="byokStatusInfo">Status: Motor Heurístico Instantâneo ativo</div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="btnClearByok">Remover Chave</button>
+        <button class="btn-primary" id="btnSaveByok">Salvar &amp; Ativar Gemini Flash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
